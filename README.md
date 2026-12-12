@@ -3,9 +3,9 @@
 # Araria
 
 <p align=center>
-    <sub>A 3D game platform and creation studio that runs in your browser, no account needed!</sub>
+    <sub>A 3D game platform and creation studio that runs in your browser. No account needed.</sub>
     <br />
-    <sub>Heavily inspired by Roblox and Roblox Studio!</sub>
+    <sub>Heavily inspired by Roblox and Roblox Studio.</sub>
 </p>
 
 [![Rust](https://img.shields.io/badge/Language-Rust-000000.svg?style=flat-square&logo=rust)](https://www.rust-lang.org/)
@@ -20,51 +20,50 @@
 
 ---
 > [!NOTE]
-> **Araria is still under active development!** More features are to come.
+> **Araria is still a work in progress.** There's more to come.
 
 
-## Features:
+## What's in it
 
-- A complete 3D engine built on Bevy:
-- - Physics, a character controller, rigged and animated characters, audio and particles.
-- - A library of 42 low-poly models and 33 sound effects made with the included Blender and audio pipelines.
-- Lua scripting with a Roblox-style API!
-- - Our own Lua 5.4-style virtual machine, written in Rust.
-- - Events, tweens, on-screen GUI, saved progress and live hot reloading.
-- Araria Studio, a game development environment built into the app:
-- - A 3D editor with move, rotate and scale tools, an explorer, a properties inspector and an asset browser.
-- - A Lua code editor with highlighting, autocomplete and error markers, plus a terminal connected to the running game.
-- A platform shell with Home, Discover, Store, Create, Library and Settings screens, all stored locally.
+- A 3D engine built on Bevy
+  - Physics, a character controller, rigged and animated characters, audio and particles
+  - 42 low-poly models and 33 sound effects, made with the Blender and audio pipelines included in the repo
+- Lua scripting with a Roblox-style API
+  - It runs on our own Lua 5.4-style virtual machine, written in Rust
+  - Events, tweens, on-screen GUI, saved progress and hot reloading
+- Araria Studio, where you build games without leaving the app
+  - A 3D editor with move, rotate and scale tools, an explorer, a properties inspector and an asset browser
+  - A Lua code editor with highlighting, autocomplete and error markers, plus a terminal hooked up to the running game
+- Home, Discover, Store, Create, Library and Settings screens, with everything stored on your device
 
 
-## Live Demo
+## Live demo
 
----
 > [!WARNING]
-> The live demonstration is not a main priority, and therefore is not obligated to stay up to date with the repository.
-> It is encouraged for you to clone the repository and host it yourself to play with your friends!
+> The live demo isn't a priority, so it may lag behind the repository.
+> For the latest version, clone the repo and host it yourself. Then you can play with your friends.
 
-A live demo of the project can be found [here](https://gurmehar-singh-2009.github.io/araria-/).
+You can [try the demo here](https://gurmehar-singh-2009.github.io/araria-/).
 
 
 ## Performance
 
-The release WebAssembly build (`trunk build --release`) is about 40 MB of `.wasm` before compression, plus 3.4 MB of assets.
-Graphics quality, shadows, bloom, anti-aliasing and view distance can be lowered in Settings for slower devices.
+A release WebAssembly build (`trunk build --release`) comes out to about 40 MB of `.wasm` before compression, plus 3.4 MB of assets.
+If your device is struggling, you can turn down graphics quality, shadows, bloom, anti-aliasing and view distance in Settings.
 
 
-## Getting Started
+## Getting started
 
-You will need the following installed:
-- Rust (the nightly toolchain and the `wasm32-unknown-unknown` target are picked up from `rust-toolchain.toml`)
+You'll need:
+- Rust (`rust-toolchain.toml` takes care of picking the nightly toolchain and the `wasm32-unknown-unknown` target)
 - Trunk
 
-To install trunk:
+To install Trunk:
 ```bash
 cargo install trunk
 ```
 
-Then you can run
+To play locally, run one of these:
 ```bash
 # in the browser, at http://127.0.0.1:8080
 trunk serve
@@ -72,52 +71,44 @@ trunk serve
 # or as a desktop app
 cargo run --release
 ```
-if you are playing locally, otherwise use `trunk build --release` and host the `dist` folder.
+
+To host it, run `trunk build --release` and serve the `dist` folder.
 
 
-## Crates Usage
+## On using crates
 
-I will refrain from importing unnecessary crates, or crates that I feel like I could replicate and improve functionality on (for example, the Lua virtual machine is written from scratch instead of binding to C Lua). However, crates will be imported when:
-- They are practically necessary for development (Bevy, egui, Rapier).
-- It will take too much time/effort to write myself.
-- Writing it myself is not considered worth it.
-
-
-## Note on Cryptography
-
-Araria does not use any cryptography at the moment. There are no accounts or servers: games, projects, settings and saves are stored locally on your device.
-Multiplayer has not been implemented yet; how its connections will be secured will be documented here once it is.
+I try not to pull in crates I don't need, or ones I think I could rebuild and improve on. The Lua VM is an example: I wrote it from scratch instead of binding to C Lua. I will use a crate when:
+- I practically can't do without it (Bevy, egui, Rapier)
+- Writing it myself would take too much time or effort
+- Writing it myself just isn't worth it
 
 
-## Unique Features
+## A note on cryptography
 
-- Araria Studio is part of the app itself. Edit a game, press Play to run it in place, and Stop to return to exactly what you had before playing.
-- Live hot reloading. Saving a script while the game runs reloads only that script, keeping the rest of the game and each script's `state` intact.
-- No accounts. Everything works offline, and projects can be exported and imported as single `.araria` files.
-
-
-## Why use Rust? Why not write in JS/TS, or something else like that?
-
-One codebase builds for both the browser (WebAssembly) and the desktop, and Rust compiles to fast WebAssembly with no garbage collector pausing the game.
-
-Its type system also catches whole classes of bugs at compile time. That matters in a project like this one, where the engine, the scripting VM and the editor all share the same data model.
+Araria doesn't use any cryptography right now. There are no accounts or servers, and your games, projects, settings and saves all stay on your device.
+Multiplayer isn't implemented yet. When it is, I'll document here how its connections are secured.
 
 
-## Contribution Guidelines
+## What makes it different
 
-I will not be accepting any feature contributions. Only contributions that refactor existing code with clear, listed out benefits. Final decisions will be made by me solely on what code is accepted, and I reserve the right to use my own discretion regardless.
+- Studio is part of the app. Edit a game, press Play to run it right there, then press Stop to get back exactly what you had before.
+- Scripts hot reload. Save one while the game is running and only that script reloads. The rest of the game carries on, and each script keeps its `state`.
+- It works offline. You can export and import projects as single `.araria` files.
 
 
-## AI Usage
+## Contributing
 
-AI was used extensively in this project. Most of the code, assets, tests and documentation were written with Claude Code (Anthropic's AI coding agent), directed and reviewed by me.
+I'm not accepting feature contributions. I will look at refactors of existing code, as long as you clearly list the benefits. I make the final call on what gets merged, at my own discretion.
 
-The commit history shows how the project was built up, one milestone at a time.
+
+## AI usage
+
+I used AI extensively on this project. Claude Code (Anthropic's AI coding agent) wrote most of the code, assets, tests and documentation, and I directed and reviewed the work.
+
 
 # Screenshots
-## Homescreen
+## Home screen
 <img width="1440" height="900" alt="The Araria home screen" src="docs/screenshots/home.png" />
 
 ## In game
 <img width="1890" height="993" alt="Playing the Playground game" src="docs/screenshots/in-game.png" />
-
